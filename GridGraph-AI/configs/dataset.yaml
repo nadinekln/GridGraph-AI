@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Dataset configuration.
+# PRIMARY DATA SOURCE USED IN THE SHIPPED RESULTS:
+#   Grid2Op environment `l2rpn_wcci_2022` (bundled `_dev` variant that ships with
+#   the grid2op wheel: real WCCI-2022 grid topology + ONE real chronic, 288 steps
+#   of 5 min). Observations are produced by *simulating* that official environment.
+# The Zenodo dataset (doi:10.5281/zenodo.13948340) could not be reached from the
+#   development sandbox (zenodo.org not resolvable); see docs/dataset_documentation.md.
+#   `scripts/download_data.py` implements the download for machines with access.
+# ---------------------------------------------------------------------------
+source:
+  grid2op_env: l2rpn_wcci_2022
+  grid2op_test_variant: true      # uses the dataset bundled with the pip package (offline)
+  zenodo_doi: "10.5281/zenodo.13948340"
+  zenodo_record_api: "https://zenodo.org/api/records/13948340"
+  zenodo_dir: data/raw/zenodo     # where a manual/automatic download is expected
+task:
+  horizon_steps: 12               # label = game over within next H steps (H*5min = 1h)
+  name: "game_over_within_horizon_under_do_nothing_agent"
+simulation:
+  lite:
+    n_episodes: 300
+    stride: 3                     # record every `stride`-th step
+  full:
+    n_episodes: 1000
+    stride: 2
+  max_warmup_steps: 150
+  perturbation_lines: [1, 2, 3]   # number of simultaneously disconnected lines
+  p_no_perturbation: 0.15
+  warmup_seed_base: 1000
+split:
+  train: 0.6
+  val: 0.2
+  test: 0.2
+  group_by: episode_id            # never split rows of the same episode
+quality:
+  max_null_fraction: 0.0
+  rho_range: [0.0, 50.0]

@@ -1,0 +1,21 @@
+baselines:
+  random_forest: {n_estimators: 150, max_depth: 12, min_samples_leaf: 2, class_weight: null, n_jobs: 1}
+  xgboost: {n_estimators: 300, max_depth: 5, learning_rate: 0.08, subsample: 0.9, colsample_bytree: 0.6, tree_method: hist, n_jobs: 1}
+  logistic_regression: {C: 1.0, max_iter: 2000, class_weight: null}
+gnn:
+  architectures: [graphsage, gat]
+  hidden: 32
+  layers: 3
+  heads: 2              # GAT only
+  dropout: 0.2
+  lr: 0.005
+  weight_decay: 1.0e-4
+  epochs: 25
+  batch_size: 128
+  patience: 6
+  device: auto          # auto -> cuda if available else cpu
+hybrid:
+  # knowledge-infused GNN: symbolic node features from the Datalog rules
+  symbolic_node_features: true
+  # late fusion: logistic regression meta-learner on [logit(p_gnn), logit(p_xgb), rule features]
+  meta_C: 1.0

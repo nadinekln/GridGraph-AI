@@ -1,0 +1,28 @@
+model,rho_noise_sigma,pr_auc_mean,pr_auc_std,macro_f1_mean
+LogReg,0.0,0.7326,0.0,0.8738
+LogReg,0.02,0.7293,0.009,0.8506
+LogReg,0.05,0.6216,0.0108,0.7844
+RandomForest,0.0,0.9436,0.0007,0.9721
+RandomForest,0.02,0.9368,0.0005,0.9685
+RandomForest,0.05,0.9266,0.0044,0.8733
+XGBoost,0.0,0.94,0.001,0.9746
+XGBoost,0.02,0.9393,0.0005,0.9655
+XGBoost,0.05,0.8995,0.0061,0.8059
+XGBoost (raw flat),0.0,0.9384,0.0012,0.9721
+XGBoost (raw flat),0.02,0.938,0.0019,0.9701
+XGBoost (raw flat),0.05,0.9363,0.001,0.9623
+XGBoost + symbolic,0.0,0.9402,0.001,0.976
+XGBoost + symbolic,0.02,0.9391,0.0007,0.9656
+XGBoost + symbolic,0.05,0.9178,0.0015,0.8323
+GraphSAGE,0.0,0.9352,0.0048,0.9547
+GraphSAGE,0.02,0.9345,0.0069,0.9534
+GraphSAGE,0.05,0.9293,0.0107,0.9462
+GAT,0.0,0.923,0.0027,0.9443
+GAT,0.02,0.9218,0.0026,0.9425
+GAT,0.05,0.9135,0.0071,0.9346
+KI-GraphSAGE (hybrid),0.0,0.9293,0.0033,0.9527
+KI-GraphSAGE (hybrid),0.02,0.9019,0.002,0.9266
+KI-GraphSAGE (hybrid),0.05,0.8709,0.0125,0.8922
+Stacked fusion (hybrid),0.0,0.9365,0.0016,0.9738
+Stacked fusion (hybrid),0.02,0.935,0.0004,0.9586
+Stacked fusion (hybrid),0.05,0.9037,0.0072,0.8213

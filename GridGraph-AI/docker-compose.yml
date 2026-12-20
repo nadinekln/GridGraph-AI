@@ -1,0 +1,10 @@
+# NOT TESTED in the development sandbox. Kafka is OPTIONAL: start it with `docker compose --profile streaming up`.
+services:
+  app:
+    build: .
+    ports: ["8501:8501"]
+    volumes: ["./data:/app/data", "./models:/app/models", "./reports:/app/reports"]
+  kafka:
+    image: apache/kafka:3.8.0
+    profiles: ["streaming"]
+    ports: ["9092:9092"]

@@ -1,0 +1,8 @@
+{
+ "source": "files",
+ "events_sent": 3000,
+ "window_rows": 690,
+ "malformed_routed_to_dead_letter": 1,
+ "seconds": 14.718442878999895,
+ "events_per_second": 203.82590907631715
+}

@@ -1,0 +1,111 @@
+{
+  "bronze": {
+    "observations": {
+      "rows": 10421,
+      "seconds": 10.12108084199997,
+      "rows_per_sec": 1029.6331155419134
+    },
+    "episodes": {
+      "rows": 300,
+      "seconds": 1.5976702850000493,
+      "rows_per_sec": 187.77341158347372
+    },
+    "events": {
+      "rows": 746,
+      "seconds": 1.2917907959999866,
+      "rows_per_sec": 577.4928899555402
+    },
+    "static_substations": {
+      "rows": 118,
+      "seconds": 1.252642925000032,
+      "rows_per_sec": 94.200827422545
+    },
+    "static_lines": {
+      "rows": 186,
+      "seconds": 1.1629781259999845,
+      "rows_per_sec": 159.93422046529744
+    },
+    "static_loads": {
+      "rows": 91,
+      "seconds": 1.0482033560000446,
+      "rows_per_sec": 86.81521527202221
+    },
+    "static_gens": {
+      "rows": 62,
+      "seconds": 1.031762982000032,
+      "rows_per_sec": 60.09132046956699
+    },
+    "static_storage": {
+      "rows": 7,
+      "seconds": 1.0372911890000296,
+      "rows_per_sec": 6.7483461483444644
+    },
+    "line_obs": {
+      "rows": 1938306,
+      "seconds": 6.66309374299999,
+      "rows_per_sec": 290901.80549182807
+    },
+    "gen_obs": {
+      "rows": 646102,
+      "seconds": 2.652562321000005,
+      "rows_per_sec": 243576.55798881373
+    },
+    "load_obs": {
+      "rows": 948311,
+      "seconds": 2.5786300460000575,
+      "rows_per_sec": 367757.6787220833
+    },
+    "storage_obs": {
+      "rows": 72947,
+      "seconds": 1.100132679000012,
+      "rows_per_sec": 66307.45672086267
+    }
+  },
+  "silver": {
+    "observations": {
+      "seconds": 3.4071435200000906
+    },
+    "episodes": {
+      "seconds": 2.1603857800000696
+    },
+    "events": {
+      "seconds": 1.7663965899999994
+    },
+    "static_substations": {
+      "seconds": 2.314982420999968
+    },
+    "static_lines": {
+      "seconds": 2.341452375000017
+    },
+    "static_loads": {
+      "seconds": 1.662433882000073
+    },
+    "static_gens": {
+      "seconds": 1.3275308159999213
+    },
+    "static_storage": {
+      "seconds": 1.0995424679999815
+    },
+    "line_obs": {
+      "seconds": 10.45644032000007
+    },
+    "gen_obs": {
+      "seconds": 5.4960938980000265
+    },
+    "load_obs": {
+      "seconds": 4.8701585160000604
+    },
+    "storage_obs": {
+      "seconds": 1.7464689819998966
+    }
+  },
+  "spark_master": "local[1]",
+  "silver_quality_passed": true,
+  "gold": {
+    "seconds": 36.846051268999986
+  },
+  "total_seconds": 107.89876930999992,
+  "python_peak_rss_mb": 125.69140625,
+  "ingest_total_rows": 3617597,
+  "ingest_rows_per_sec": 114706.558262761
+}

@@ -1,0 +1,27 @@
+# Versions used to produce the reported results (Python 3.12, Linux, CPU only)
+# torch: install the CPU or CUDA build appropriate for your machine from pytorch.org if PyPI default is unsuitable.
+PyYAML==6.0.3
+grid2op==1.13.0
+joblib==1.6.0
+kafka-python==3.0.13
+lightsim2grid==1.4.0
+matplotlib==3.11.2
+networkx==3.7
+numba==0.68.1
+numpy==2.4.6
+owlrl==7.6.2
+pandas==2.3.3
+plotly==7.2.0
+pyarrow==26.0.1
+pyshacl==0.40.2
+pyspark==4.3.0
+pytest==9.2.0
+rdflib==7.6.0
+scikit-learn==1.9.1
+scipy==1.18.1
+shap==0.54.1
+streamlit==1.68.0
+tabulate==0.10.0
+torch-geometric==2.8.1
+torch==2.16.0
+xgboost==3.4.1

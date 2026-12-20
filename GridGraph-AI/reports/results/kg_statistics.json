@@ -1,0 +1,106 @@
+{
+  "static_triples": 2991,
+  "operational": {
+    "observations": 10421,
+    "component_states": 22536,
+    "events": 746,
+    "episodes": 300
+  },
+  "construction_seconds": 7.137844330000007,
+  "ontology_triples": 184,
+  "owlrl_inferred_triples": 4987,
+  "owlrl_seconds": 2.176227592000032,
+  "total_triples": 346520,
+  "serialize_seconds": 9.842854730999989,
+  "static_kg_triples": 8162,
+  "shacl": {
+    "conforms": true,
+    "n_violations": 0,
+    "violations_by_shape_path": {},
+    "seconds": 8.103515950999963
+  },
+  "class_distribution": {
+    "ComponentState": 22536,
+    "Observation": 10421,
+    "ElectricalComponent": 464,
+    "LineDisconnectionEvent": 446,
+    "GridCollapseEvent": 300,
+    "Episode": 300,
+    "PowerLine": 186,
+    "Substation": 118,
+    "Load": 91,
+    "Generator": 62,
+    "StorageUnit": 7,
+    "ElectricalNetwork": 1
+  },
+  "predicate_distribution": {
+    "type": 36574,
+    "hasMeasurement": 22536,
+    "flowP": 22536,
+    "rho": 22536,
+    "status": 22536,
+    "stateKind": 22536,
+    "aboutComponent": 22536,
+    "timestepOverflow": 22536,
+    "followsEvent": 17821,
+    "observedAt": 11167,
+    "inEpisode": 11167,
+    "step": 11167,
+    "nNearLimit": 10421,
+    "nOverload": 10421,
+    "obsId": 10421,
+    "totalGenP": 10421,
+    "maxRho": 10421,
+    "totalLoadP": 10421,
+    "nLinesOut": 10421,
+    "splitName": 10421,
+    "meanRho": 10421,
+    "sameAs": 1502,
+    "connectsTo": 1064,
+    "eventType": 746,
+    "name": 465
+  },
+  "n_entities": 34932,
+  "sparql_latency": {
+    "components_at_substation": {
+      "seconds": 0.027266849999932674,
+      "n_rows": 4
+    },
+    "neighbour_substations": {
+      "seconds": 0.0035500530000263097,
+      "n_rows": 3
+    },
+    "observation_component_states": {
+      "seconds": 0.004979494000053819,
+      "n_rows": 1
+    },
+    "observations_for_component": {
+      "seconds": 0.004933202000074743,
+      "n_rows": 1
+    },
+    "abnormal_components": {
+      "seconds": 0.006501632999970752,
+      "n_rows": 0
+    },
+    "events_for_component": {
+      "seconds": 0.004417895999949906,
+      "n_rows": 3
+    },
+    "observation_events": {
+      "seconds": 0.0027887269998245756,
+      "n_rows": 3
+    },
+    "prediction_with_evidence": {
+      "seconds": 0.007345568000118874,
+      "n_rows": 0
+    },
+    "most_frequently_stressed_lines": {
+      "seconds": 0.02718546599999172,
+      "n_rows": 10
+    },
+    "co_stressed_line_pairs_at_substation": {
+      "seconds": 0.018133196000007956,
+      "n_rows": 0
+    }
+  }
+}

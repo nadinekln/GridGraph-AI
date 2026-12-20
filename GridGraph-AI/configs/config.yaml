@@ -1,0 +1,19 @@
+project: GridGraph AI
+seed: 42
+seeds: [0, 1, 2]          # seeds used for repeated experiments
+mode: lite                # lite | full  (see configs/dataset.yaml for sizes)
+paths:
+  data_raw: data/raw
+  data_bronze: data/bronze
+  data_silver: data/silver
+  data_gold: data/gold
+  data_processed: data/processed
+  data_kg: data/kg
+  models: models
+  figures: reports/figures
+  tables: reports/tables
+  results: reports/results
+spark:
+  master: "local[1]"
+  driver_memory: "1g"
+  shuffle_partitions: 4

@@ -1,0 +1,43 @@
+{
+  "schema_issues": [],
+  "nulls": {},
+  "duplicates": {
+    "observations": 0,
+    "episodes": 0,
+    "events": 0,
+    "static_substations": 0,
+    "static_lines": 0,
+    "static_loads": 0,
+    "static_gens": 0,
+    "static_storage": 0,
+    "line_obs": 0,
+    "gen_obs": 0,
+    "load_obs": 0,
+    "storage_obs": 0
+  },
+  "rows": {
+    "observations": 10421,
+    "episodes": 300,
+    "events": 746,
+    "static_substations": 118,
+    "static_lines": 186,
+    "static_loads": 91,
+    "static_gens": 62,
+    "static_storage": 7,
+    "line_obs": 1938306,
+    "gen_obs": 646102,
+    "load_obs": 948311,
+    "storage_obs": 72947
+  },
+  "timestamps": {
+    "unparsable": 0,
+    "non_monotonic": 0
+  },
+  "rho_range_violations": 0,
+  "referential_integrity": {
+    "unknown_line_ids": 0,
+    "unknown_obs_ids": 0,
+    "lines_with_unknown_substation": 0
+  },
+  "passed": true
+}

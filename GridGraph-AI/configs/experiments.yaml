@@ -1,0 +1,12 @@
+exp1_baselines: {models: [random_forest, xgboost, logistic_regression]}
+exp2_gnn: {architectures: [graphsage, gat]}
+exp3_hybrid: {variants: [ki_gnn, stacked_fusion]}
+exp4_ablation:
+  levels: [numeric_only, numeric_topology, numeric_topology_symbolic]
+exp5_robustness:
+  unseen_contingency_split: true      # test episodes only contain line outages never seen in training
+  noise_levels: [0.0, 0.02, 0.05]     # Gaussian noise (relative) added to test-time rho/p features
+calibration_bins: 10
+rules:
+  near_limit_rho: 0.90    # heuristic thresholds (NOT expert validated)
+  overload_rho: 1.00      # rho >= 1 means flow above thermal limit (Grid2Op definition)

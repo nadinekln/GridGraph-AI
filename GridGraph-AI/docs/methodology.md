@@ -1,0 +1,8 @@
+# Methodology
+**Task.** Observation-level (graph-level) binary classification of imminent grid collapse (see dataset documentation).
+**Leakage control.** Splits grouped by `episode_id`; unseen-contingency split holds out 30 % of the distinct injected lines — test episodes contain only held-out lines, train/val none (mixed episodes dropped). Scalers, thresholds and meta-learners never see test data; stacked fusion is fitted on validation only and its threshold chosen on out-of-fold validation predictions. Spark computes features row-wise per observation (no cross-observation aggregation).
+**Features.** Node features (16/substation): in-service/out line counts, rho max/mean, |P|,|Q|,Σ|I| flows, overflow counts, load/generation P,Q, element counts, mean voltage. Heavy-tailed columns get signed log1p; standardised on training rows. Tabular views: flattened node features + 8 global aggregates (`node`), raw per-element (`raw`), plus 7 rule counts (`node_sym`).
+**Models.** RF, XGBoost, LogReg; GraphSAGE/GAT with residual layers + mean‖max readout; KI-GNN adds symbolic inputs; stacked fusion (see README §9). Unweighted BCE keeps probabilities interpretable; thresholds maximise validation F1.
+**Metrics.** Accuracy, precision, recall, F1, macro/weighted F1, PR-AUC (average precision), ROC-AUC, Brier, ECE (10 bins), confusion matrices; mean ± std across seeds (population std).
+**Robustness.** (a) unseen contingencies; (b) multiplicative Gaussian noise on rho at test time with all rho-derived features (node/global/raw/symbolic) recomputed consistently.
+**Reasoning.** See `src/gridgraph/reasoning/rules.py`; rules are heuristics and documented as such.

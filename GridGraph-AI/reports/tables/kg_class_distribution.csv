@@ -1,0 +1,13 @@
+class,count
+ComponentState,22536
+Observation,10421
+ElectricalComponent,464
+LineDisconnectionEvent,446
+GridCollapseEvent,300
+Episode,300
+PowerLine,186
+Substation,118
+Load,91
+Generator,62
+StorageUnit,7
+ElectricalNetwork,1

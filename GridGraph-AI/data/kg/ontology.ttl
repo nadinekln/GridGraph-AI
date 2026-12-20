@@ -1,0 +1,259 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gg: <https://gridgraph.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://gridgraph.example.org/ontology> a owl:Ontology ;
+    dcterms:title "GridGraph AI ontology" ;
+    rdfs:comment "Ontology for electrical-grid topology, operational observations, events and model predictions." .
+
+gg:GridCollapseEvent a owl:Class ;
+    rdfs:comment "Grid2Op game over (blackout / divergence)." ;
+    rdfs:subClassOf gg:OperationalEvent .
+
+gg:LineDisconnectionEvent a owl:Class ;
+    rdfs:comment "Injected line disconnection (contingency)." ;
+    rdfs:subClassOf gg:OperationalEvent .
+
+gg:StorageUnit a owl:Class ;
+    rdfs:comment "Storage unit connected to a substation." ;
+    rdfs:subClassOf gg:ElectricalComponent .
+
+gg:aboutComponent a owl:ObjectProperty ;
+    rdfs:comment "Component the state refers to." ;
+    rdfs:domain gg:ComponentState ;
+    rdfs:range gg:ElectricalComponent .
+
+gg:adjacentTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:comment "Two substations joined by at least one power line." ;
+    rdfs:domain gg:Substation ;
+    rdfs:range gg:Substation .
+
+gg:affectsComponent a owl:ObjectProperty ;
+    rdfs:comment "Component affected by an event (not a causal claim)." ;
+    rdfs:domain gg:OperationalEvent ;
+    rdfs:range gg:ElectricalComponent .
+
+gg:associatedWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:comment "Generic association used for provenance links." .
+
+gg:belongsTo a owl:ObjectProperty ;
+    rdfs:comment "Membership in the network." ;
+    rdfs:domain gg:ElectricalComponent ;
+    rdfs:range gg:ElectricalNetwork .
+
+gg:decisionThreshold a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:episodeId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:eventType a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:extremitySubstation a owl:ObjectProperty ;
+    rdfs:comment "Extremity end of a line." ;
+    rdfs:domain gg:PowerLine ;
+    rdfs:range gg:Substation ;
+    rdfs:subPropertyOf gg:connectsTo .
+
+gg:flowP a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:followsEvent a owl:ObjectProperty ;
+    rdfs:comment "Observation recorded at or after the event within the same episode (temporal order only)." ;
+    rdfs:domain gg:Observation ;
+    rdfs:range gg:OperationalEvent .
+
+gg:genId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:generatedByModel a owl:ObjectProperty ;
+    rdfs:comment "Provenance: producing model." ;
+    rdfs:domain gg:Prediction ;
+    rdfs:range gg:PredictiveModel .
+
+gg:generatorType a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:hasMeasurement a owl:ObjectProperty ;
+    rdfs:comment "Observation -> sparse component state." ;
+    rdfs:domain gg:Observation ;
+    rdfs:range gg:Measurement .
+
+gg:hasPrediction a owl:ObjectProperty ;
+    rdfs:comment "Prediction produced for the observation." ;
+    rdfs:domain gg:Observation ;
+    rdfs:range gg:Prediction ;
+    owl:inverseOf gg:predictionOf .
+
+gg:horizonSteps a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:inEpisode a owl:ObjectProperty ;
+    rdfs:comment "Observation / event belongs to an episode." ;
+    rdfs:range gg:Episode .
+
+gg:label a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:lineId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:loadId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:locatedAt a owl:ObjectProperty ;
+    rdfs:comment "Equipment is connected at this substation." ;
+    rdfs:domain gg:ElectricalComponent ;
+    rdfs:range gg:Substation ;
+    rdfs:subPropertyOf gg:connectsTo .
+
+gg:maxRho a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:meanRho a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:modelFamily a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:modelName a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:nLinesOut a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:nNearLimit a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:nOverload a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:name a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:obsId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:observedAt a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime .
+
+gg:originSubstation a owl:ObjectProperty ;
+    rdfs:comment "Origin end of a line." ;
+    rdfs:domain gg:PowerLine ;
+    rdfs:range gg:Substation ;
+    rdfs:subPropertyOf gg:connectsTo .
+
+gg:pMax a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:pMin a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:predictedLabel a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:probability a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:rho a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:splitName a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:stateKind a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+gg:status a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:step a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:storageId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:subId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:timeToFailureSteps a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:timestepOverflow a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+gg:totalGenP a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:totalLoadP a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:x a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:y a owl:DatatypeProperty ;
+    rdfs:range xsd:double .
+
+gg:ComponentState a owl:Class ;
+    rdfs:comment "Sparse state record for a component in a given observation (created only for disconnected or near-limit lines)." ;
+    rdfs:subClassOf gg:Measurement .
+
+gg:ElectricalNetwork a owl:Class ;
+    rdfs:comment "The whole power grid (here: Grid2Op l2rpn_wcci_2022)." .
+
+gg:Episode a owl:Class ;
+    rdfs:comment "One simulated run of the do-nothing agent on the replayed chronic." .
+
+gg:Generator a owl:Class ;
+    rdfs:comment "Production unit connected to a substation." ;
+    rdfs:subClassOf gg:ElectricalComponent ;
+    owl:disjointWith gg:Load .
+
+gg:PredictiveModel a owl:Class ;
+    rdfs:comment "A trained model that produced predictions." .
+
+gg:predictionOf a owl:ObjectProperty .
+
+gg:Measurement a owl:Class ;
+    rdfs:comment "Abstract measurement attached to an observation." .
+
+gg:Prediction a owl:Class ;
+    rdfs:comment "Model output for an observation (probability of game over within the horizon)." ;
+    owl:disjointWith gg:Observation .
+
+gg:Load a owl:Class ;
+    rdfs:comment "Consumption point connected to a substation." ;
+    rdfs:subClassOf gg:ElectricalComponent .
+
+gg:PowerLine a owl:Class ;
+    rdfs:comment "Transmission line / transformer branch between two substations." ;
+    rdfs:subClassOf gg:ElectricalComponent ;
+    owl:disjointWith gg:Load .
+
+gg:connectsTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:comment "Physical connection between components." ;
+    rdfs:domain gg:ElectricalComponent ;
+    rdfs:range gg:ElectricalComponent .
+
+gg:Observation a owl:Class ;
+    rdfs:comment "Snapshot of the grid state at one time step. Dense per-component measurements stay in Parquet; only global summaries and non-nominal component states are materialised in the graph." .
+
+gg:OperationalEvent a owl:Class ;
+    rdfs:comment "Event that happened during an episode." .
+
+gg:Substation a owl:Class ;
+    rdfs:comment "Busbar node of the grid; vertex of the topology graph." ;
+    rdfs:subClassOf gg:ElectricalComponent ;
+    owl:disjointWith gg:Generator,
+        gg:Load,
+        gg:PowerLine .
+
+gg:ElectricalComponent a owl:Class ;
+    rdfs:comment "Any physical element of the grid." .
+

@@ -1,0 +1,10 @@
+{
+ "n_prediction_nodes": 8864,
+ "total_triples": 408580,
+ "shacl": {
+  "conforms": true,
+  "n_violations": 0,
+  "violations_by_shape_path": {},
+  "seconds": 9.150735137999845
+ }
+}

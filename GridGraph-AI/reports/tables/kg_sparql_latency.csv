@@ -1,0 +1,11 @@
+query,ms,rows
+components_at_substation,27.27,4
+neighbour_substations,3.55,3
+observation_component_states,4.98,1
+observations_for_component,4.93,1
+abnormal_components,6.5,0
+events_for_component,4.42,3
+observation_events,2.79,3
+prediction_with_evidence,7.35,0
+most_frequently_stressed_lines,27.19,10
+co_stressed_line_pairs_at_substation,18.13,0

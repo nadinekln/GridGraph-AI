@@ -1,0 +1,90 @@
+{
+  "tables": {
+    "observations": {
+      "rows_in": 10421,
+      "rows_out": 10421,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "episodes": {
+      "rows_in": 300,
+      "rows_out": 300,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "events": {
+      "rows_in": 746,
+      "rows_out": 746,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "static_substations": {
+      "rows_in": 118,
+      "rows_out": 118,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "static_lines": {
+      "rows_in": 186,
+      "rows_out": 186,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "static_loads": {
+      "rows_in": 91,
+      "rows_out": 91,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "static_gens": {
+      "rows_in": 62,
+      "rows_out": 62,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "static_storage": {
+      "rows_in": 7,
+      "rows_out": 7,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "line_obs": {
+      "rows_in": 1938306,
+      "rows_out": 1938306,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "gen_obs": {
+      "rows_in": 646102,
+      "rows_out": 646102,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "load_obs": {
+      "rows_in": 948311,
+      "rows_out": 948311,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    },
+    "storage_obs": {
+      "rows_in": 72947,
+      "rows_out": 72947,
+      "quarantined": 0,
+      "duplicates_removed": 0,
+      "null_counts": {}
+    }
+  },
+  "timestamp_non_monotonic": 0,
+  "passed": true
+}
