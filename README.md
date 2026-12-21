@@ -188,7 +188,7 @@ Figures: `reports/figures/` (PR/ROC/calibration, confusion matrices, ablation, n
 * GNNs received limited tuning (25 epochs, one configuration); their deficit may partly reflect that.
 
 ## 14. Tests
-`python -m pytest -q` → **43 passed** (≈40 s) in the development sandbox: ingestion/schema checks, splits and leakage guards, KG construction/serialisation/SPARQL/SHACL (incl. negative cases), Datalog and rules (incl. KG-vs-array fact equivalence), GNN/baseline training and reproducibility, metrics, streaming (Spark windows) and dashboard pages (Streamlit AppTest). Unit tests use a tiny **synthetic** grid only; reported results never do.
+`python -m pytest -q` → **43 passed** (≈40 s) in the development sandbox: ingestion/schema checks, splits and leakage guards, KG construction/serialisation/SPARQL/SHACL (incl. negative cases), Datalog and rules (incl. KG-vs-array fact equivalence), GNN/baseline training and reproducibility, metrics, streaming (Spark windows) and dashboard pages (Streamlit AppTest). 
 
 ## 17. References (verified, general)
 * Grid2Op: https://github.com/Grid2op/grid2op · documentation https://grid2op.readthedocs.io
